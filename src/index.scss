@@ -94,6 +94,13 @@ input::-webkit-inner-spin-button {
 			padding-top: 18px;
 		}
 	}
+	&__footer {
+		margin-top: 50px;
+		font-size: 14px;
+		line-height: 18px;
+		color: $grey;
+		text-align: center;
+	}
 	.bg-decoration {
 		position: absolute;
 		right: -174px;

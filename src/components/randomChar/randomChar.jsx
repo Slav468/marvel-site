@@ -7,7 +7,8 @@ import './randomChar.scss';
 
 const RandomChar = () => {
 	const [char, setChar] = useState({});
-	const { clearError, getCharacter, process, setProcess } = useMarvelService();
+	const { clearError, getRandomCharacter, process, setProcess } =
+		useMarvelService();
 
 	useEffect(() => {
 		updateChar();
@@ -16,6 +17,7 @@ const RandomChar = () => {
 		return () => {
 			clearInterval(timerId);
 		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	const onCharLoaded = char => {
@@ -24,8 +26,7 @@ const RandomChar = () => {
 
 	const updateChar = () => {
 		clearError();
-		const id = Math.floor(Math.random() * (1011400 - 1011000) + 1011000);
-		getCharacter(id)
+		getRandomCharacter()
 			.then(onCharLoaded)
 			.then(() => setProcess('confirmed'));
 	};
