@@ -72,10 +72,14 @@ const useMarvelService = () => {
 
 	const getRandomCharacter = async () => {
 		setProcess('loading');
-		const random = Math.floor(
-			Math.random() * marvelData.characters.length
+		// Only characters that have an image: half of the dataset
+		// comes with the "image not available" stub
+		const withImage = marvelData.characters.filter(
+			char => !/image_not_available/.test(char.thumbnail.path)
 		);
-		return _transformCharacter(marvelData.characters[random]);
+		const list = withImage.length ? withImage : marvelData.characters;
+		const random = Math.floor(Math.random() * list.length);
+		return _transformCharacter(list[random]);
 	};
 
 	const getAllComics = async (offset = 0) => {
