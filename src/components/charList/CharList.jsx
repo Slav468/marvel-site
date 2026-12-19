@@ -14,6 +14,7 @@ const CharList = (props) => {
 
   useEffect(() => {
     onRequest(offset, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const onRequest = (offset, initial) => {
@@ -45,6 +46,7 @@ const CharList = (props) => {
     itemRefs.current[id].focus();
   };
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   function renderItems(arr) {
     const items = arr.map((item, i) => {
       let imgStyle = { objectFit: 'cover' };
@@ -91,7 +93,7 @@ const CharList = (props) => {
       () => renderItems(charList),
       newItemLoading
     );
-  }, [process]);
+  }, [process, charList, newItemLoading, renderItems]);
 
   return (
     <div className='char__list'>

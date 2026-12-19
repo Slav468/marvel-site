@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { attributionText } from '../../data/marvelData.json';
 import AppHeader from '../appHeader/AppHeader';
 import Page404 from '../pages/404';
 import ComicsPage from '../pages/ComicsPage';
@@ -46,6 +47,7 @@ const App = () => {
             />
           </Routes>
         </main>
+        <footer className='app__footer'>{attributionText}</footer>
       </div>
     </BrowserRouter>
   );

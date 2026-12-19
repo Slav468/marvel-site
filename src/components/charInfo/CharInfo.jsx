@@ -8,11 +8,11 @@ import './charInfo.scss';
 
 const CharInfo = (props) => {
   const [char, setChar] = useState(null);
-  const { loading, error, getCharacter, clearError, process, setProcess } =
-    useMarvelService();
+  const { getCharacter, clearError, process, setProcess } = useMarvelService();
 
   useEffect(() => {
     updateChar();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.charId]);
 
   const updateChar = () => {

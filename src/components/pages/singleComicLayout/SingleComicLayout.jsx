@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import './singleComic.scss';
@@ -24,6 +25,17 @@ const SingleComicLayout = ({ data }) => {
 			</Link>
 		</div>
 	);
+};
+
+SingleComicLayout.propTypes = {
+	data: PropTypes.shape({
+		title: PropTypes.string,
+		description: PropTypes.string,
+		pageCount: PropTypes.string,
+		thumbnail: PropTypes.string,
+		language: PropTypes.string,
+		price: PropTypes.string,
+	}),
 };
 
 export default SingleComicLayout;

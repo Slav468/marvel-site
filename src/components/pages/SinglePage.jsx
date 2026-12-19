@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import useMarvelService from '../../services/MarvelServices';
@@ -13,6 +14,7 @@ const SinglePage = ({ Component, dataType }) => {
 
 	useEffect(() => {
 		updateData();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [id]);
 
 	const updateData = () => {
@@ -41,6 +43,11 @@ const SinglePage = ({ Component, dataType }) => {
 			{setContent(process, Component, data)}
 		</>
 	);
+};
+
+SinglePage.propTypes = {
+	Component: PropTypes.func,
+	dataType: PropTypes.string,
 };
 
 export default SinglePage;

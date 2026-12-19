@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import './singleCharacter.scss';
 const SingleCharacterLayout = ({ data }) => {
 	const { name, description, thumbnail } = data;
@@ -11,6 +12,14 @@ const SingleCharacterLayout = ({ data }) => {
 			</div>
 		</div>
 	);
+};
+
+SingleCharacterLayout.propTypes = {
+	data: PropTypes.shape({
+		name: PropTypes.string,
+		description: PropTypes.string,
+		thumbnail: PropTypes.string,
+	}),
 };
 
 export default SingleCharacterLayout;

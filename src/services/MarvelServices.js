@@ -1,42 +1,14 @@
 import { useHttp } from '../hooks/httpHooks';
+import marvelData from '../data/marvelData.json';
 
 const useMarvelService = () => {
-	const { request, clearError, process, setProcess } = useHttp();
+	const { clearError, process, setProcess } = useHttp();
 
-	const _apiBase = 'https://gateway.marvel.com:443/v1/public/';
-
-	const _apiKey = 'apikey=210240e8e631f0ba2a9ace96c57a800d';
-
-	const _baseOffset = 210;
-
-	const getAllCharacters = async (offset = _baseOffset) => {
-		const res = await request(
-			`${_apiBase}characters?limit=9&offset=${offset}&${_apiKey}`
-		);
-		return res.data.results.map(_transformCharacter);
-	};
-
-	const getCharacterByName = async name => {
-		const res = await request(`${_apiBase}characters?name=${name}&${_apiKey}`);
-		return res.data.results.map(_transformCharacter);
-	};
-
-	const getCharacter = async id => {
-		const res = await request(`${_apiBase}characters/${id}?${_apiKey}`);
-		return _transformCharacter(res.data.results[0]);
-	};
-
-	const getAllComics = async (offset = 0) => {
-		const res = await request(
-			`${_apiBase}comics?orderBy=issueNumber&limit=8&offset=${offset}&${_apiKey}`
-		);
-		return res.data.results.map(_transformComics);
-	};
-
-	const getComic = async id => {
-		const res = await request(`${_apiBase}comics/${id}?${_apiKey}`);
-		return _transformComics(res.data.results[0]);
-	};
+	// The public Marvel API (gateway.marvel.com) is no longer available,
+	// so all functions serve data from the bundled dataset
+	// (see src/data/marvelData.json) keeping the same shapes.
+	const _limitCharacters = 9;
+	const _limitComics = 8;
 
 	const _transformCharacter = char => {
 		return {
@@ -69,12 +41,66 @@ const useMarvelService = () => {
 		};
 	};
 
+	const _throwNotFound = id => {
+		setProcess('error');
+		throw new Error(`Resource #${id} was not found in the dataset`);
+	};
+
+	const getAllCharacters = async (offset = 0) => {
+		setProcess('loading');
+		return marvelData.characters
+			.slice(offset, offset + _limitCharacters)
+			.map(_transformCharacter);
+	};
+
+	const getCharacterByName = async name => {
+		setProcess('loading');
+		const lowerName = name.trim().toLowerCase();
+		return marvelData.characters
+			.filter(char => char.name.toLowerCase() === lowerName)
+			.map(_transformCharacter);
+	};
+
+	const getCharacter = async id => {
+		setProcess('loading');
+		const char = marvelData.characters.find(char => char.id === +id);
+		if (!char) {
+			return _throwNotFound(id);
+		}
+		return _transformCharacter(char);
+	};
+
+	const getRandomCharacter = async () => {
+		setProcess('loading');
+		const random = Math.floor(
+			Math.random() * marvelData.characters.length
+		);
+		return _transformCharacter(marvelData.characters[random]);
+	};
+
+	const getAllComics = async (offset = 0) => {
+		setProcess('loading');
+		return marvelData.comics
+			.slice(offset, offset + _limitComics)
+			.map(_transformComics);
+	};
+
+	const getComic = async id => {
+		setProcess('loading');
+		const comic = marvelData.comics.find(comic => comic.id === +id);
+		if (!comic) {
+			return _throwNotFound(id);
+		}
+		return _transformComics(comic);
+	};
+
 	return {
 		process,
 		setProcess,
 		getAllCharacters,
 		getCharacter,
 		getCharacterByName,
+		getRandomCharacter,
 		clearError,
 		getAllComics,
 		getComic,
